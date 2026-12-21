@@ -5,7 +5,7 @@
   if (dialog && typeof filmData !== 'undefined') {
     const smash = {
       src:'smash-erkelenz.mp4',
-      title:t('Der Smash · Erkelenz', 'The smash · Erkelenz', 'El remate · Erkelenz'),
+      title:t('Der Smash', 'The smash', 'El remate'),
       caption:t('Einzel · Zwei Perspektiven · 8 Sekunden · Demo-Spielstand',
                 'Singles · Two camera angles · 8 seconds · Demo score',
                 'Individual · Dos perspectivas · 8 segundos · Marcador de ejemplo')
@@ -13,15 +13,15 @@
     filmData.match = filmData.player = smash;
     filmData.go = {
       src:'go-30-erkelenz.mp4', title:'MatchBoard GO · 00:30',
-      caption:t('Der vollständige GO-Film mit Spielszenen aus Erkelenz und beispielhaften App-Ansichten.',
-      'Full GO film in German, with match footage from Erkelenz and sample app screens.',
-      'Vídeo completo en alemán con jugadas de Erkelenz y ejemplos de la app.')
+      caption:t('Der vollständige GO-Film mit Spielszenen und beispielhaften App-Ansichten.',
+      'Full GO film in German, with match footage and sample app screens.',
+      'Vídeo completo en alemán con jugadas y ejemplos de la app.')
     };
     filmData.rally = {
       src:'go-erkelenz.mp4', title:'My Moment · 00:22',
-      caption:t('Ein Ballwechsel, zwei Perspektiven. Erkelenz · Demo-Spielstand · Beta-Schnitt ohne Ton.',
-        'One rally, two perspectives. Erkelenz · Demo score · Silent beta edit.',
-        'Una jugada, dos perspectivas. Erkelenz · Marcador de ejemplo · Edición beta sin sonido.')
+      caption:t('Ein Ballwechsel, zwei Perspektiven. Demo-Spielstand · Beta-Schnitt ohne Ton.',
+        'One rally, two perspectives. Demo score · Silent beta edit.',
+        'Una jugada, dos perspectivas. Marcador de ejemplo · Edición beta sin sonido.')
     };
     const label=dialog.querySelector('.dialog-header .eyebrow');
     const original=label?.textContent;
