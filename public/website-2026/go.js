@@ -13,9 +13,7 @@
     filmData.match = filmData.player = smash;
     filmData.go = {
       src:'go-30-erkelenz.mp4', title:'MatchBoard GO · 00:30',
-      caption:t('Der vollständige GO-Film mit Spielszenen und beispielhaften App-Ansichten.',
-      'Full GO film in German, with match footage and sample app screens.',
-      'Vídeo completo en alemán con jugadas y ejemplos de la app.')
+      caption:''
     };
     filmData.rally = {
       src:'go-erkelenz.mp4', title:'My Moment · 00:22',

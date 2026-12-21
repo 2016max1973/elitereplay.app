@@ -65,6 +65,7 @@
   #filmDialog.go-playing video:fullscreen{width:100%;height:100%;max-height:none;object-position:center}
 }
 #filmDialog.go-playing .film-tabs{display:none}
+#filmDialog .film-caption:empty{display:none}
 #filmDialog.go-playing .dialog-video-frame{margin-top:16px}
 @media(min-width:1101px) and (max-width:1300px){.visual-rebuild .site-header #mainNav{gap:16px;margin-right:0}.nav-family>div,.nav-app>div{gap:14px}.nav-app{padding-left:16px}}
 @media(max-width:1100px){.go-inner{grid-template-columns:1fr 1.05fr}.go-copy .go-buttons{gap:20px}.go-inner h2{font-size:4.75vw}}
