@@ -1,0 +1,86 @@
+.v-anchor-nav:has(a[href="#zwei-perspektiven"])>.wrap{overflow-x:auto;gap:21px}
+.v-anchor-nav a[href="#zwei-perspektiven"]{color:var(--gold)}
+html:has(#zwei-perspektiven:target){scroll-padding-top:127px}
+.v-section.coach-pair{background:linear-gradient(180deg,#121614,#0b0d0c);border-bottom:1px solid #ffffff20;padding:clamp(44px,4.2vw,70px) 0 42px}
+.coach-intro{display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:end;margin-bottom:32px}
+.coach-pair .eyebrow{margin-bottom:17px}
+.coach-pair h2{margin-bottom:0;font-size:clamp(34px,4.45vw,68px);text-wrap:balance}
+.coach-pair h3{margin:0 0 12px;font-size:clamp(21px,1.8vw,28px);line-height:1.16;letter-spacing:-.036em;text-wrap:pretty}
+.coach-intro p:not(.eyebrow){line-height:1.58;margin:0;text-wrap:pretty;color:#c5c9c1;font-size:clamp(15px,1.15vw,18px)}
+.coach-pair figure{margin:0}
+.coach-views{position:relative;isolation:isolate;overflow:hidden;border-radius:16px 16px 0 0;background:#131614;aspect-ratio:1600/448}
+.coach-views video{display:block;width:100%;height:100%;object-fit:contain}
+.coach-views::after{content:'';position:absolute;inset:0 auto 0 calc(50% - 2px);width:4px;background:#101311;pointer-events:none}
+.coach-views span{position:absolute;top:17px;left:17px;background:#090e10d9;border:1px solid #ffffff40;box-shadow:0 4px 12px #0001;color:#fff;line-height:1.2;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:9px;padding:9px 14px;border-radius:26px;pointer-events:none}
+.coach-views span+span{left:calc(50% + 17px)}
+.coach-views i{width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.coach-actions:not([hidden]){display:flex;align-items:center;gap:18px;background:#1a1e1b;padding:12px 20px;border:1px solid #ffffff1a;border-top:0;border-radius:0 0 16px 16px;color:#edeee9}
+.coach-actions button{display:inline-flex;align-items:center;justify-content:center;flex:none;cursor:pointer;font:inherit;font-weight:bold;font-size:13px;gap:10px;height:42px}
+.coach-actions button:focus-visible,.coach-actions input:focus-visible{outline:2px solid white;outline-offset:3px}
+.coach-play{border-radius:50%;width:42px;color:var(--ink);background:var(--gold);padding:0;border:none}
+.coach-play svg{width:20px;height:20px;fill:currentColor;stroke:none}
+.coach-play:not(.playing) path+path,.coach-play.playing path:first-child{display:none}
+.coach-actions .coach-slow{padding:0 16px;border:1px solid #ffffff42;letter-spacing:0;border-radius:6px;color:#fff;background:transparent}
+.coach-actions .coach-slow b{color:var(--gold)}
+.coach-actions .coach-slow[aria-pressed=true],.coach-actions .coach-slow:hover{background:#ebc45b1a;border-color:var(--gold);color:var(--gold)}
+.coach-actions time{font-variant-numeric:tabular-nums;font-size:13px;font-weight:600}
+.coach-actions input[type=range]{width:100%;flex:auto;min-width:0;margin:0;cursor:pointer;background:transparent;accent-color:var(--gold);padding:0;border:0;height:32px;appearance:none}
+.coach-actions input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(to right,var(--gold) var(--progress,0%),#515751 var(--progress,0%))}
+.coach-actions input[type=range]::-webkit-slider-thumb{appearance:none;width:14px;height:14px;margin-top:-5px;border-radius:50%;background:var(--gold)}
+.coach-actions input[type=range]::-moz-range-track{height:4px;background:#515751}
+.coach-actions input[type=range]::-moz-range-thumb{background:var(--gold);border:0}
+.coach-pair figcaption{color:#a5aba0;font-size:12px;line-height:1.45;margin:12px 0 0}
+@media(max-width:1100px){
+  html:has(#zwei-perspektiven:target){scroll-padding-top:120px}
+  .coach-intro{gap:26px;grid-template-columns: .9fr 1.1fr;align-items:center}
+  .coach-views span{font-size:11px;padding:7px 10px;left:10px;top:10px}
+  .coach-views span+span{left:calc(50% + 10px)}
+}
+@media(max-width:900px){
+  .coach-intro{display:block;margin-bottom:24px}
+  .coach-intro h3{margin:21px 0 7px;font-size:19px}
+  .coach-intro p:not(.eyebrow){max-width:none}
+  .coach-actions:not([hidden]){gap:12px;padding:10px 12px}
+}
+@media(max-width:700px){
+  html:has(#zwei-perspektiven:target){scroll-padding-top:115px}
+  .v-section.coach-pair{padding:22px 0 32px}
+  .coach-intro{margin-bottom:16px}
+  .v-capture-hero .v-feature>div:first-child>p:not(.eyebrow):not(.v-small){order:2;margin:0 0 24px}
+  .v-capture-hero .v-feature>div:first-child>h1{margin-bottom:15px}
+  .v-capture-hero .v-feature .coach-deep{display:table;margin-top:8px}
+  .v-capture-hero .v-capture-stage .v-stage-button{top:12px;left:12px;bottom:auto}
+  .coach-pair .eyebrow{font-size:9px;margin:0 0 11px}
+  .coach-intro h2{font-size:clamp(30px,9vw,46px)}
+  .coach-intro h3{font-size:clamp(15px,4.4vw,20px);margin:14px 0 6px}
+  .coach-intro p:not(.eyebrow){font-size:14px;line-height:1.5}
+  .coach-views{aspect-ratio:800/896;border-radius:12px 12px 0 0}
+  .coach-views::after{inset:calc(50% - 2px) 0 auto;height:4px;width:auto}
+  .coach-views span+span{top:calc(50% + 10px);left:10px}
+  .coach-views span{font-size:10px;background:#060806de;padding:6px 9px;gap:6px}
+  .coach-views i{width:5px;height:5px}
+  .coach-actions:not([hidden]){gap:8px;padding:8px 10px}
+  .coach-actions button{font-size:11px;height:36px}
+  .coach-actions .coach-slow{padding:0 9px;gap:5px}
+  .coach-play{width:36px}
+  .coach-actions time,.coach-pair figcaption{font-size:11px}
+}
+@media(max-width:430px){.coach-actions .coach-slow b{display:none}}
+@media(max-width:365px){.coach-actions:not([hidden]){gap:6px;padding:7px}.coach-intro h2{font-size:29px}.coach-intro p:not(.eyebrow){font-size:13px}}
+
+/* Two-camera replay framed with MatchBoard GO’s score strip. */
+html:has(#erkelenz:target){scroll-padding-top:0;scroll-behavior:auto}
+#erkelenz{scroll-margin-top:145px}
+#erkelenz .coach-views{aspect-ratio:1600/628}
+#erkelenz .coach-views::after{top:16.56%;bottom:auto;height:71.34%;width:2px;left:calc(50% - 1px)}
+#erkelenz .coach-views span{top:calc(16.56% + 12px);left:12px;padding:6px 11px;font-size:clamp(10px,1vw,13px)}
+#erkelenz .coach-views span+span{left:calc(50% + 12px)}
+#erkelenz figcaption a{color:var(--gold);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+#erkelenz .coach-actions{background:#111e23}
+@media(max-width:700px){
+ #erkelenz{scroll-margin-top:122px}
+ #erkelenz .coach-views{aspect-ratio:800/1200}
+ #erkelenz .coach-views::after{display:none}
+ #erkelenz .coach-views span{top:calc(9.1667% + 7px);left:7px;padding:4px 8px;font-size:10px}
+ #erkelenz .coach-views span+span{top:calc(55.5% + 7px);left:7px}
+}

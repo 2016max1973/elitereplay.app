@@ -62,7 +62,7 @@ def localize_document(document, locale):
                 key, value = match.groups()
                 return f'{key}="{html.escape(translate(value, locale), quote=True)}"'
             chunk = re.sub(
-                r'\b(alt|aria-label|placeholder|title|data-alt|data-label)="([^"]*)"',
+                r'\b(alt|aria-label|placeholder|title|data-alt|data-label|data-pause)="([^"]*)"',
                 attribute, chunk,
             )
             if re.match(r"<meta\b", chunk, re.I) and re.search(
@@ -109,7 +109,10 @@ def chrome(document, locale, slug):
         f'<link rel="alternate" hreflang="{lang}" href="https://elitereplay.de{path_for(lang,slug)}">'
         for lang in (*LOCALES, "x-default")
     ).replace("/x-default", "/de") + '<!-- /locale-meta -->'
-    document = document.replace("</head>", alternates + '<link rel="stylesheet" href="/website-2026/languages.css"></head>')
+    # Keep the GO and coach styles after the shared language stylesheet.
+    go_sheet = '<link rel="stylesheet" href="/website-2026/go.css">'
+    target = go_sheet if go_sheet in document else '</head>'
+    document = document.replace(target, alternates + '<link rel="stylesheet" href="/website-2026/languages.css">' + target, 1)
     if locale == 'de':
         document = re.sub(r'<script src="/website-2026/language-switch.js" defer></script>', '', document)
         document = document.replace('</body>', '<script src="/website-2026/language-switch.js" defer></script></body>')
@@ -120,7 +123,9 @@ def chrome(document, locale, slug):
     # Sharing metadata follows the current page title and description.
     title = html.escape(html.unescape(re.search(r'<title>(.*?)</title>', document, re.S).group(1)), quote=True)
     description = re.search(r'<meta name="description" content="([^"]*)"', document).group(1)
-    document = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m.group(1) + title, document)
+    # Capture has a distinct localized title for link previews.
+    if slug != 'capture':
+        document = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m.group(1) + title, document)
     document = re.sub(r'(<meta property="og:description" content=")[^"]*', lambda m: m.group(1) + description, document)
     if '/website-2026/analytics.js' not in document:
         document = document.replace('</head>', '<script src="/website-2026/analytics.js" defer></script></head>')
