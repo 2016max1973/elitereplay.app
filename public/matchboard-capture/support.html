@@ -1,11 +1,282 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Support · MatchBoard Capture</title>
-<style>body{margin:0;color:#171b20;background:#fff;font:1.08rem/1.65 system-ui,sans-serif}main{max-width:45rem;margin:auto;padding:2rem clamp(1.2rem,5vw,4rem) 4rem}header{border-bottom:3px solid #e8ba37;padding-bottom:1rem;font-weight:750}h1{line-height:1.12;font-size:clamp(2rem,7vw,3rem);overflow-wrap:anywhere}h2{margin:2rem 0 .4rem;line-height:1.3;font-size:1.35rem}p{margin:.55rem 0}a{color:#184867;text-underline-offset:.18em}footer{border-top:1px solid #ccc;padding-top:1rem;margin-top:2rem}</style></head>
-<body><main><header>ÉliteReplay · MatchBoard Capture</header><h1>Support</h1>
-<p>Du erreichst den Support für MatchBoard Capture unter <a href="mailto:contact@elitereplay.de">contact@elitereplay.de</a>. Nenne bitte dein Gerätemodell, die iOS- oder watchOS-Version und den Schritt, bei dem du Hilfe brauchst.</p>
-<h2>Wie starte ich ein Match?</h2><p>Tippe auf „Mit einem Gerät spielen“. Trage die Teams ein und wähle Flic oder Apple Watch für die Punkte. Daumen hoch markiert My Moment. Für eine Aufnahme ohne Zubehör und ohne Punktestand wähle „Freies Spiel“. Für ein lokales Match mit zwei Kamerawinkeln wähle „Zwei Geräte koppeln“. Erlaube den Kamerazugriff und beim Koppeln den Zugriff auf das lokale Netzwerk.</p>
-<h2>Wie spiele ich am Court?</h2><p>Wähle „Am MatchBoard spielen“ und scanne den Spieler-QR an einem unterstützten Court. Melde dich auf deinem Teamplatz an. Deine Court-Anmeldung zeigt dir die Aufnahmefreigaben. Punkte zählen ist auch ohne Aufnahme möglich.</p>
-<h2>Wo finde ich meinen My Moment?</h2><p>Zeige nach dem gezählten Punkt den Daumen hoch, bevor der nächste Punkt gezählt wird. Im Matchmenü findest du „Clips dieses Matches“. Nach dem Spiel öffnest du „Meine Punktclips“ auf der Startseite. Beim gekoppelten Spiel liegt jeder Winkel auf dem Gerät, das ihn aufgenommen hat.</p>
-<h2>Wie lösche ich einen Clip?</h2><p>Öffne das Menü des Clips und wähle die Löschaktion. Wenn du beide Perspektiven entfernen möchtest, lösche die Aufnahme auf beiden Geräten. Bereits geteilte Kopien verwaltet der jeweilige Empfänger.</p>
-<h2>Warum reagiert die Steuerung nicht?</h2><p>Lass die App während der Aufnahme im Vordergrund. Bei Handgesten (Beta) muss die Frontkamera deine Hand sehen können. Prüfe bei der Watch, ob „Apple Watch“ als Steuerung gewählt ist. Für einen Flic-Button muss Bluetooth für die App freigegeben sein. Die Freigaben findest du in den Systemeinstellungen des Geräts.</p>
-<footer><a href="datenschutz.html">Zur Datenschutzerklärung</a></footer></main></body></html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Support · MatchBoard Capture · Build 60</title>
+<meta name="description" content="Hilfe für MatchBoard Capture auf iPhone und iPad. Handgesten, Spielstand, Punktclips, Videoexport und Löschen. Deutsch, English, Español.">
+<style>
+:root{color-scheme:light dark;--paper:#fff;--ink:#17232a;--faint:#52616a;--line:#d7e0e3;--accent:#075e5a;--soft:#edf6f3;--gold:#eab335}
+@media(prefers-color-scheme:dark){:root{--paper:#10171b;--ink:#eff5f5;--faint:#bbc9cb;--line:#364449;--accent:#86e6cf;--soft:#193139;--gold:#f2c04f}}
+*{box-sizing:border-box}
+html{scroll-padding-top:1rem}
+body{margin:0 auto;padding:0 clamp(1.05rem,5vw,2.4rem) 3rem;max-width:48rem;background:var(--paper);color:var(--ink);font:1.0625rem/1.57 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.2em}
+a:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+header,nav,footer{display:flex;flex-wrap:wrap;align-items:center}
+header{padding:.95rem 0;border-bottom:1px solid var(--line);justify-content:space-between;gap:.45rem}
+header strong{letter-spacing:-.03em;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+header strong:before{content:"";height:1.1rem;width:.31rem;border-radius:1rem;background:var(--gold)}
+nav a,footer a{display:inline-flex;align-items:center;padding:.5rem .65rem;min-height:44px;font-size:.96rem;font-weight:500}
+article{padding-top:1.6rem;scroll-margin-top:9rem}
+article:focus{outline:none}
+h1,h2{line-height:1.14;letter-spacing:-.035em;text-wrap:balance;hyphens:auto}
+h1{font-size:clamp(1.9rem,6.1vw,2.9rem);margin:.38rem 0 1.15rem}
+h2{font-size:clamp(1.3rem,4vw,1.56rem);margin:0 0 .95rem}
+@supports selector(body:has(:target)){
+article{display:none}
+body:not(:has(#en:target,#es:target,#en :target,#es :target)) #de,
+article:target,article:has(:target){display:block}
+body:not(:has(#en:target,#es:target,#en :target,#es :target)) header a[href="#de"],
+body:has(#en:target,#en :target) header a[href="#en"],body:has(#es:target,#es :target) header a[href="#es"]{background:var(--soft);border-radius:.7rem;font-weight:700;text-decoration:none}
+}
+
+h1{margin:.25rem 0 .45rem}
+p{margin:.65rem 0}
+.note{margin:0;color:var(--faint);font-size:.96rem}
+.quick{gap:.15rem .4rem;margin:1.15rem 0 .8rem}
+.quick a{color:var(--accent);background:var(--soft);border-radius:.65rem;padding:.45rem .8rem;text-decoration:none;font-weight:600}
+.quick a:hover,summary:hover{text-decoration:underline;text-underline-offset:.2em}
+section{margin-top:1.75rem}
+h2{margin-bottom:.8rem}
+section:target h2{border-left:.22rem solid var(--gold);padding-left:.6rem}
+.faq{border:1px solid var(--line);border-radius:1rem}
+details+details{border-top:1px solid var(--line)}
+summary{display:flex;align-items:center;justify-content:space-between;gap:.8rem;min-height:3.3rem;list-style:none;padding:.95rem 1.05rem;cursor:pointer;font-weight:600;line-height:1.36;letter-spacing:-.012em}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"";flex:none;width:.49rem;height:.49rem;transform:translateY(-.1rem) rotate(45deg);border-bottom:2px solid currentColor;border-right:2px solid currentColor;color:var(--accent);margin-right:.25rem}
+details[open] summary{color:var(--accent)}
+details[open] summary:after{transform:translateY(.12rem) rotate(225deg)}
+summary:focus-visible{outline:3px solid var(--accent);outline-offset:-4px;border-radius:.85rem}
+.answer{padding:0 1.05rem 1.1rem}
+.answer p:first-child{margin-top:0}
+.answer p:last-child{margin-bottom:0}
+.contact{background:var(--soft);padding:1.15rem;border-radius:1rem}
+.contact p{margin:0}
+.contact a{font-weight:650;display:inline-block;padding:.65rem 0 .25rem;min-height:44px}
+footer{justify-content:space-between;border-top:1px solid var(--line);margin-top:1.55rem;padding-top:.45rem}
+footer a{padding:.6rem .05rem}
+@media(max-width:36rem){
+ header{justify-content:center;gap:.2rem;padding:.75rem 0 .45rem}
+ header nav{width:100%;justify-content:space-around}
+ article{padding-top:1.15rem}
+ .quick{display:grid;grid-template-columns:1fr 1fr;gap:.45rem}
+ .quick a{justify-content:center;text-align:center;padding:.5rem .3rem}
+ summary{padding:.9rem}
+ .answer{padding:0 .9rem 1rem}
+}
+@media print{body{color:#000;background:white;font-size:11pt}nav,footer{display:none}details{break-inside:avoid}details::details-content{content-visibility:visible}summary:after{display:none}.faq{border:0}}
+</style>
+</head>
+<body>
+<header><strong>ÉliteReplay · MatchBoard Capture</strong>
+<nav aria-label="Sprache · Language · Idioma">
+<a lang="de" href="#de">Deutsch</a>
+<a lang="en" href="#en">English</a>
+<a lang="es" href="#es">Español</a>
+</nav></header>
+<main>
+<article lang="de" id="de" aria-labelledby="de-title" tabindex="-1">
+<h1 id="de-title">Hilfe für Build 60</h1><p class="note">Version 1.0 · In älteren Versionen können die Menüs anders heißen.</p>
+<nav class="quick" aria-labelledby="de-title">
+<a href="#de-play">Spielen</a>
+<a href="#de-video">Videos</a>
+<a href="#de-delete">Löschen</a>
+<a href="#de-contact">Kontakt</a>
+</nav>
+<section id="de-play"><h2>Spiel starten und Punkte zählen</h2><div class="faq">
+<details><summary>Wie spielen wir mit Handgesten?</summary><div class="answer">
+<p>Klärt vor der Aufnahme mit allen Personen im Bild, ob sie einverstanden sind. Die App nimmt ohne Ton auf.</p>
+<p>Öffnet auf beiden Geräten <strong>Spielen</strong> → <strong>Match spielen</strong> → <strong>Zwei Kameras</strong>.</p>
+<p>Auf einem Gerät <strong>Spiel erstellen</strong> und <strong>Spielcode anzeigen</strong> wählen. Auf dem anderen <strong>Spielcode scannen</strong>. Bestätigt die Namen und wählt auf beiden Geräten <strong>Handgesten (Beta)</strong> und <strong>Warm-up starten</strong>.</p>
+<p>Richtet die Frontkameras auf den Court. Sobald die Erkennung bereit ist, zeigt jede Seite die offene Hand, bis die App sie erkennt, und nimmt sie dann weg. Das ist euer Startsignal. Erst wenn beide Seiten bereit sind, beginnt das Match bei 0:0.</p>
+</div></details>
+<details><summary>Welche Geste zählt einen Punkt?</summary><div class="answer">
+<p><strong>Offene Hand</strong> kurz vor die eigene Frontkamera halten. Sobald die Hand erkannt ist, wieder wegnehmen. Im laufenden Match zählt das einen Punkt für die eigene Seite.</p>
+<p><strong>Punkt zurücknehmen</strong> · Halte die offene Hand etwa 3,2 Sekunden ruhig vor der Kamera, bis die Rücknahme bestätigt ist.</p>
+<p><strong>Daumen hoch</strong> markiert den zuletzt gezählten Punkt als <strong>My Moment</strong>. Zeige ihn, bevor der nächste Punkt gezählt wird.</p>
+</div></details>
+<details><summary>Was geht mit einem Gerät?</summary><div class="answer">
+<p><strong>Mit Spielstand</strong> · Wähle <strong>Spielen</strong> → <strong>Match spielen</strong> → <strong>Eine Kamera</strong>. Am iPhone zählst du mit einer gekoppelten Apple Watch oder einem kompatiblen Flic-Button. Am iPad brauchst du dafür einen Flic-Button.</p>
+<p><strong>Ohne Spielstand</strong> · Öffne <strong>Spielen</strong> → <strong>Freies Spiel</strong>, bevor ihr loslegt. Richte die Frontkamera auf den Court. Ein Daumen hoch sichert bis zu 30 Sekunden vor der Geste. Dafür brauchst du kein Zubehör.</p>
+</div></details>
+<details><summary>Wie trete ich einem Match am Court bei?</summary><div class="answer">
+<p>Wähle <strong>Spielen</strong> → <strong>Court-QR</strong> und scanne den Code am Platz. Folge der Anmeldung für den jeweiligen Court. Beim Spieler-QR wählst du deinen Teamplatz und prüfst deine Freigaben. Du kannst am Court auch ohne Aufnahme Punkte zählen.</p>
+<p>Der Court-QR gehört zum Platz. Für ein lokales Match mit zwei Geräten nutzt ihr den Spielcode aus <strong>Zwei Kameras</strong>.</p>
+</div></details>
+<details><summary>Die Verbindung oder die Gesten reagieren nicht. Was hilft?</summary><div class="answer">
+<p>Lass die App geöffnet. Erlaube den Kamerazugriff. Zum Koppeln brauchen beide Geräte Zugriff auf das lokale Netzwerk. Schalte WLAN und Bluetooth auf beiden Geräten ein. Bei Problemen probiert dasselbe WLAN.</p>
+<p>Prüfe, ob <strong>Handgesten (Beta)</strong> gewählt ist. Die Frontkamera muss die ganze Hand sehen. Halte die Linse frei und senke die Hand zwischen zwei Gesten.</p>
+<p>Bei der Apple Watch wähle <strong>Apple Watch</strong> als Steuerung und öffne MatchBoard Capture auf der gekoppelten Uhr. Für Flic prüfe die Bluetooth-Freigabe und die Verbindung zum Button.</p>
+</div></details>
+</div></section>
+<section id="de-video"><h2>Clips und Highlights</h2><div class="faq">
+<details><summary>Wo finde ich mein Video und das Original?</summary><div class="answer">
+<p>Öffne <strong>Mediathek</strong> → <strong>Meine Punktclips</strong>. Der gelbe Play-Knopf öffnet das fertige Highlight mit beiden Kamerawinkeln. Gibt es für den Punkt noch kein gemeinsames Highlight, spielt er die Originalaufnahme ab.</p>
+<p>Bei einem fertigen gemeinsamen Highlight findest du <strong>Original ansehen</strong> und <strong>Original teilen</strong> unter <strong>Mehr</strong> (…). Unter <strong>Mediathek</strong> → <strong>Meine Spiele</strong> findest du gespeicherte Ergebnisse und die zugehörigen Highlights.</p>
+</div></details>
+<details><summary>Wie entsteht ein Highlight?</summary><div class="answer">
+<p><strong>Zwei Kameras</strong> · Öffnet nach dem Match auf beiden Geräten in <strong>Meine Punktclips</strong> denselben Punkt. Wenn <strong>Highlight mit beiden Winkeln</strong> erscheint, tippt darauf und bestätigt auf beiden Geräten <strong>Punktclip austauschen und schneiden</strong>.</p>
+<p>Für ausgewählte Momente könnt ihr schon vor dem Match auf beiden Geräten <strong>My Moments aus beiden Winkeln</strong> aktivieren. Diese Zustimmung gilt für dieses Match. Beim lokalen Austausch übertragt ihr die vollständigen Punktclips direkt zwischen den Geräten.</p>
+<p><strong>Eine Kamera</strong> · Je nach Clip kannst du nach dem Match <strong>Highlight mit Spielstand</strong> oder <strong>Highlight erstellen</strong> wählen.</p>
+</div></details>
+<details><summary>Wie exportiere ich einen oder beide Winkel?</summary><div class="answer">
+<p>Öffne das fertige Highlight. Im Hochformat kannst du unter <strong>Beide Winkel</strong> direkt <strong>In Fotos sichern</strong> oder <strong>Teilen</strong> wählen.</p>
+<p>Für einen einzelnen Winkel wähle <strong>Kamera 1</strong> oder <strong>Kamera 2</strong>. Tippe einmal auf <strong>Kamera 1 exportieren</strong> bzw. <strong>Kamera 2 exportieren</strong>. Warte, bis die Datei bereit ist, und wähle dann <strong>In Fotos sichern</strong> oder <strong>Teilen</strong>.</p>
+<p>Im Querformat zeigt ein Tipp aufs Video die Bedienelemente. Tippe auf das Teilen-Symbol. Fehlt der Zugriff auf Fotos, wähle <strong>Einstellungen öffnen</strong> und erlaube der App das Hinzufügen von Fotos und Videos.</p>
+</div></details>
+</div></section>
+<section id="de-delete"><h2>Löschen und Freigaben</h2><div class="faq">
+<details><summary>Wie lösche ich Clips auf meinem Gerät?</summary><div class="answer">
+<p>Öffne <strong>Mediathek</strong> → <strong>Meine Punktclips</strong> → <strong>Mehr</strong> (…) → <strong>Clip löschen</strong> und bestätige. Das entfernt auch das zugehörige Highlight und den HD-Ausschnitt, falls vorhanden. Separate Quellvideos können erhalten bleiben.</p>
+<p>Im Menü (…) der <strong>Mediathek</strong> kannst du, falls verfügbar, alle Aufnahmen des letzten lokalen Zweigeräte-Matches samt Quellvideos löschen. Wiederhole das auf jedem Gerät. Kopien in Fotos oder bei Empfängern bleiben bestehen.</p>
+</div></details>
+<details><summary>Wie lösche ich Court-Aufnahmen oder widerrufe eine Freigabe?</summary><div class="answer">
+<p>Beende das Spiel und warte, bis laufende Exporte fertig sind. Öffne <strong>Mediathek</strong> → <strong>Meine Punktclips</strong>. Tippe unter <strong>Court-Aufnahmen auf diesem Gerät</strong> beim richtigen Match auf den Papierkorb und bestätige <strong>Aufnahmen löschen</strong>. Das löscht die zugehörigen lokalen Punktclips und Quellvideos. Der Spielstand bleibt erhalten.</p>
+<p>Wenn der Court den Versand unterstützt und alle nötigen Freigaben vorliegen, kann die App Clips an den Court senden. Freigaben widerrufst du in deiner persönlichen Court-Anmeldung im Browser. Vorhandene Serverkopien werden durch den Widerruf oder das Löschen auf deinem Gerät nicht automatisch gelöscht.</p>
+<p>Für eine Löschanfrage beim Court nenne dem Betreiber oder unserem Support den Court und die Spielzeit.</p>
+</div></details>
+<details><summary>Wie entferne ich meine Spielhistorie?</summary><div class="answer">
+<p>Bei verbundenem Zugang findest du <strong>Meine App-History löschen</strong> unter <strong>Mediathek</strong> → <strong>Meine Spiele</strong> → <strong>Zugang und Datenschutz</strong>. Das entfernt deine persönlichen Zuordnungen. Lokale Videos, Clubkonto und der Spielverlauf des Courts werden separat verwaltet.</p>
+</div></details>
+</div></section>
+<section id="de-contact" class="contact"><h2>Kontakt</h2><p>Nenne uns dein Gerätemodell, die Systemversion und den Schritt, bei dem du Hilfe brauchst. Schicke bitte keine Spielcodes oder privaten Videos.</p>
+<a href="mailto:contact@elitereplay.de">contact@elitereplay.de</a></section>
+<footer><a href="#de">Nach oben</a><a href="datenschutz.html#de">Datenschutz</a></footer></article>
+<article lang="en" id="en" aria-labelledby="en-title" tabindex="-1">
+<h1 id="en-title">Help for Build 60</h1><p class="note">Version 1.0 · Menu names may vary in earlier builds.</p>
+<nav class="quick" aria-labelledby="en-title">
+<a href="#en-play">Play</a>
+<a href="#en-video">Videos</a>
+<a href="#en-delete">Delete data</a>
+<a href="#en-contact">Contact</a>
+</nav>
+<section id="en-play"><h2>Start a match and keep score</h2><div class="faq">
+<details><summary>How do we play using hand gestures?</summary><div class="answer">
+<p>Before recording, get permission from everyone who will be in the video. The app records without sound.</p>
+<p>On both devices, open <strong>Play</strong> → <strong>Play a match</strong> → <strong>Two cameras</strong>.</p>
+<p>On one device, choose <strong>Create match</strong> and then <strong>Show game code</strong>. On the other, tap <strong>Scan game code</strong>. Confirm the names, then select <strong>Hand gestures (beta)</strong> and tap <strong>Start warm-up</strong> on both devices.</p>
+<p>Point both front cameras at the court. When the cameras are ready, each side shows an open palm to its camera, waits for the app to recognize it, then lowers the hand. This signals that you’re ready. The match starts at 0–0 once both sides are ready.</p>
+</div></details>
+<details><summary>Which gesture scores a point?</summary><div class="answer">
+<p><strong>Open palm</strong> · Briefly hold your open palm in front of your own front camera. Lower your hand as soon as the app recognizes it. During a match, this adds a point for your side.</p>
+<p><strong>Undo a point</strong> · Hold your palm steady in front of the camera for about 3.2 seconds, until the app confirms it has undone the last point.</p>
+<p><strong>Thumbs up</strong> · Give a thumbs-up to mark the last point as <strong>My Moment</strong> before the next point is logged.</p>
+</div></details>
+<details><summary>What can I do with one device?</summary><div class="answer">
+<p><strong>Keeping score</strong> · Go to <strong>Play</strong> → <strong>Play a match</strong> → <strong>One camera</strong>. On iPhone, use a paired Apple Watch or a compatible Flic button to keep score. On iPad, you’ll need a Flic button.</p>
+<p><strong>Playing without a score</strong> · Before you start, go to <strong>Play</strong> → <strong>Free play</strong> and point the front camera at the court. A thumbs-up saves up to 30 seconds of video from just before the gesture. No accessories needed.</p>
+</div></details>
+<details><summary>How do I join a match at a court?</summary><div class="answer">
+<p>Go to <strong>Play</strong> → <strong>Court QR</strong> and scan the code at the court. Follow the sign-in steps for that court. If you scan a player QR code, choose your spot on the team and review your permissions. You can also keep score at the court without recording.</p>
+<p>The court QR code identifies the court. For a local match with two devices, use the game code from <strong>Two cameras</strong>.</p>
+</div></details>
+<details><summary>What if the devices won’t connect or gestures aren’t working?</summary><div class="answer">
+<p>Keep the app open and allow camera access. To pair the devices, allow local network access and turn on Wi-Fi and Bluetooth on both. If you still have trouble, try connecting both devices to the same Wi-Fi network.</p>
+<p>Check that <strong>Hand gestures (beta)</strong> is selected. Make sure the front camera can see your entire hand. Keep the lens clear and lower your hand between gestures.</p>
+<p>For Apple Watch, select <strong>Apple Watch</strong> as your scoring control and open MatchBoard Capture on your paired watch. For Flic, check that the app has Bluetooth access and the button is connected.</p>
+</div></details>
+</div></section>
+<section id="en-video"><h2>Clips and highlights</h2><div class="faq">
+<details><summary>Where can I watch my highlight or the original recording?</summary><div class="answer">
+<p>Open <strong>Library</strong> → <strong>My point clips</strong>. The yellow play button opens the finished highlight with both camera angles. If there’s no two-angle highlight for that point yet, it plays the original recording.</p>
+<p>Once a two-angle highlight is ready, tap <strong>More</strong> (…) for <strong>Watch original</strong> and <strong>Share original</strong>. You can also find saved results and highlights for each match under <strong>Library</strong> → <strong>My matches</strong>.</p>
+</div></details>
+<details><summary>How do I create a highlight?</summary><div class="answer">
+<p><strong>Two cameras</strong> · After the match, open <strong>My point clips</strong> on both devices and select the same point. If <strong>Two-angle highlight</strong> is available, open it and tap <strong>Exchange clips and trim</strong> on both devices.</p>
+<p>To create highlights for the moments you mark, turn on <strong>My Moments from both angles</strong> on both devices before the match. This consent applies to that match only. The devices exchange full point clips directly with each other.</p>
+<p><strong>One camera</strong> · After the match, choose <strong>Highlight with score</strong> or <strong>Create highlight</strong>, depending on the clip.</p>
+</div></details>
+<details><summary>How do I export one angle or both?</summary><div class="answer">
+<p>Open the finished highlight. In portrait, select <strong>Both angles</strong> and choose <strong>Save to Photos</strong> or <strong>Share</strong>.</p>
+<p>For a single angle, select <strong>Camera 1</strong> or <strong>Camera 2</strong>. Tap <strong>Export Camera 1</strong> or <strong>Export Camera 2</strong> once. When the file is ready, choose <strong>Save to Photos</strong> or <strong>Share</strong>.</p>
+<p>In landscape, tap the video to show the controls, then tap the share icon. If the app needs permission to save to Photos, tap <strong>Open Settings</strong> and allow it to add photos and videos.</p>
+</div></details>
+</div></section>
+<section id="en-delete"><h2>Deleting data and managing permissions</h2><div class="faq">
+<details><summary>How do I delete clips from my device?</summary><div class="answer">
+<p>Go to <strong>Library</strong> → <strong>My point clips</strong> → <strong>More</strong> (…) → <strong>Delete clip</strong> and confirm. This also removes the associated highlight and HD excerpt, if available. Separate source videos may remain.</p>
+<p>For your last local match with two devices, look for the option in the <strong>Library</strong> (…) menu to delete all recordings from that match, including source videos. If available, use it on each device separately. Copies saved in Photos or sent to others remain.</p>
+</div></details>
+<details><summary>How do I delete court recordings or withdraw consent?</summary><div class="answer">
+<p>End the match and wait for any exports to finish. Open <strong>Library</strong> → <strong>My point clips</strong>. Under <strong>Court recordings on this device</strong>, tap the trash icon next to the correct match and confirm <strong>Delete recordings</strong>. This removes the local point clips and source videos for that match. The score is kept.</p>
+<p>When you play at a court that supports uploads, the app may send clips to the court’s server if the required permissions are in place. To withdraw consent, open your personal court sign-in page in a browser and change your permissions. Copies already on the server remain even if you withdraw consent or delete recordings locally.</p>
+<p>To request deletion of court data, tell the court operator or our support team where and when you played.</p>
+</div></details>
+<details><summary>How do I erase my match history?</summary><div class="answer">
+<p>If your device is linked to your match history, go to <strong>Library</strong> → <strong>My matches</strong> → <strong>Access and privacy</strong> → <strong>Erase my app history</strong>. This removes the links between you and your matches. Local videos, your club account and the court’s match records are managed separately.</p>
+</div></details>
+</div></section>
+<section id="en-contact" class="contact"><h2>Contact</h2><p>Tell us your device model, operating system version and where you got stuck. Please leave out game codes and private videos.</p>
+<a href="mailto:contact@elitereplay.de">contact@elitereplay.de</a></section>
+<footer><a href="#en">Back to top</a><a href="datenschutz.html#en">Privacy</a></footer></article>
+<article lang="es" id="es" aria-labelledby="es-title" tabindex="-1">
+<h1 id="es-title">Ayuda para el build 60</h1><p class="note">Versión 1.0 · Los nombres de los menús pueden variar en versiones anteriores.</p>
+<nav class="quick" aria-labelledby="es-title">
+<a href="#es-play">Jugar</a>
+<a href="#es-video">Ver vídeos</a>
+<a href="#es-delete">Eliminar datos</a>
+<a href="#es-contact">Contacto</a>
+</nav>
+<section id="es-play"><h2>Empezar un partido y anotar puntos</h2><div class="faq">
+<details><summary>¿Cómo jugamos con gestos?</summary><div class="answer">
+<p>Antes de grabar, pedid permiso a todas las personas que vayan a salir en el vídeo. La app graba sin sonido.</p>
+<p>En ambos dispositivos, abrid <strong>Jugar</strong> → <strong>Jugar un partido</strong> → <strong>Dos cámaras</strong>.</p>
+<p>En uno, elegid <strong>Crear partido</strong> y <strong>Mostrar código de partida</strong>. En el otro, pulsad <strong>Escanear código de partida</strong>. Confirmad los nombres y seleccionad <strong>Gestos con la mano (beta)</strong> y <strong>Empezar el calentamiento</strong> en ambos dispositivos.</p>
+<p>Orientad las cámaras frontales hacia la pista. Cuando el reconocimiento esté listo, cada equipo muestra la palma de la mano a su cámara, espera la confirmación y retira la mano. Así indicáis que estáis listos. El partido empieza con 0-0 cuando ambos equipos están preparados.</p>
+</div></details>
+<details><summary>¿Qué gesto suma un punto?</summary><div class="answer">
+<p><strong>Palma abierta</strong> · Muéstrala brevemente a tu cámara frontal. Cuando la reconozca, retira la mano. Durante el partido, este gesto suma un punto a tu equipo.</p>
+<p><strong>Deshacer punto</strong> · Mantén la mano abierta y quieta ante la cámara unos 3,2 segundos, hasta que la app confirme que ha anulado el punto.</p>
+<p><strong>Pulgar arriba</strong> · Levanta el pulgar para marcar el último punto anotado como <strong>My Moment</strong>. Hazlo antes de anotar el siguiente.</p>
+</div></details>
+<details><summary>¿Qué puedo hacer con un solo dispositivo?</summary><div class="answer">
+<p><strong>Con marcador</strong> · Elige <strong>Jugar</strong> → <strong>Jugar un partido</strong> → <strong>Una cámara</strong>. En el iPhone puedes anotar puntos con un Apple Watch enlazado o un botón Flic compatible. En el iPad necesitas un botón Flic.</p>
+<p><strong>Sin marcador</strong> · Antes de jugar, abre <strong>Jugar</strong> → <strong>Juego libre</strong> y orienta la cámara frontal hacia la pista. Al levantar el pulgar, guardas hasta 30 segundos de vídeo anteriores al gesto. No necesitas accesorios.</p>
+</div></details>
+<details><summary>¿Cómo me uno a un partido con el código de la pista?</summary><div class="answer">
+<p>Elige <strong>Jugar</strong> → <strong>QR de la pista</strong> y escanea el código de la pista. Sigue las instrucciones para registrarte. Al escanear el QR de jugador, elige tu posición en el equipo y revisa tus permisos. También puedes anotar puntos sin grabar.</p>
+<p>Cada pista tiene su propio QR. Para un partido local con dos dispositivos, usad el código de partida de <strong>Dos cámaras</strong>.</p>
+</div></details>
+<details><summary>¿Qué hago si falla la conexión o la app no reconoce los gestos?</summary><div class="answer">
+<p>Mantén la app abierta y permite el acceso a la cámara. Para vincular los dispositivos, ambos necesitan acceso a la red local. Activa el wifi y el Bluetooth en los dos. Si sigue fallando, prueba a conectarlos a la misma red wifi.</p>
+<p>Comprueba que has seleccionado <strong>Gestos con la mano (beta)</strong>. La cámara frontal debe ver la mano entera. No tapes el objetivo y baja la mano entre gestos.</p>
+<p>Si usas un Apple Watch, elige <strong>Apple Watch</strong> como método de control y abre MatchBoard Capture en el reloj enlazado. Si usas Flic, comprueba el permiso de Bluetooth y la conexión con el botón.</p>
+</div></details>
+</div></section>
+<section id="es-video"><h2>Vídeos y jugadas destacadas</h2><div class="faq">
+<details><summary>¿Dónde encuentro mi vídeo y la grabación original?</summary><div class="answer">
+<p>Abre <strong>Biblioteca</strong> → <strong>Mis vídeos de puntos</strong>. El botón amarillo de reproducción abre la jugada destacada con ambos ángulos. Si aún no hay un vídeo que combine ambos ángulos para ese punto, verás la grabación original.</p>
+<p>Si ya tienes la jugada con ambos ángulos, encontrarás <strong>Ver original</strong> y <strong>Compartir original</strong> en <strong>Más</strong> (…). En <strong>Biblioteca</strong> → <strong>Mis partidos</strong> puedes consultar los resultados guardados y las jugadas destacadas de cada partido.</p>
+</div></details>
+<details><summary>¿Cómo creo una jugada destacada?</summary><div class="answer">
+<p><strong>Dos cámaras</strong> · Al terminar el partido, abrid el mismo punto en <strong>Mis vídeos de puntos</strong> en ambos dispositivos. Si aparece <strong>Jugada con ambos ángulos</strong>, abridla y confirmad <strong>Intercambiar y recortar</strong> en los dos.</p>
+<p>Para los momentos que marquéis, podéis activar <strong>My Moments desde ambos ángulos</strong> en los dos dispositivos antes de jugar. El permiso solo se aplica a ese partido. En el intercambio local, los vídeos completos de esos puntos se transfieren directamente entre los dispositivos.</p>
+<p><strong>Una cámara</strong> · Según el vídeo, al terminar el partido puedes elegir <strong>Vídeo con marcador</strong> o <strong>Crear jugada destacada</strong>.</p>
+</div></details>
+<details><summary>¿Cómo exporto uno o ambos ángulos?</summary><div class="answer">
+<p>Abre la jugada destacada. En vertical, selecciona <strong>Ambos ángulos</strong> y elige <strong>Guardar en Fotos</strong> o <strong>Compartir</strong>.</p>
+<p>Para un solo ángulo, elige <strong>Cámara 1</strong> o <strong>Cámara 2</strong>. Pulsa una vez <strong>Exportar Cámara 1</strong> o <strong>Exportar Cámara 2</strong>. Cuando el archivo esté listo, elige <strong>Guardar en Fotos</strong> o <strong>Compartir</strong>.</p>
+<p>En horizontal, toca el vídeo para mostrar los controles y pulsa el icono de compartir. Si falta el permiso para guardar en Fotos, pulsa <strong>Abrir ajustes</strong> y permite que la app añada fotos y vídeos.</p>
+</div></details>
+</div></section>
+<section id="es-delete"><h2>Eliminar datos y gestionar permisos</h2><div class="faq">
+<details><summary>¿Cómo elimino vídeos de mi dispositivo?</summary><div class="answer">
+<p>Abre <strong>Biblioteca</strong> → <strong>Mis vídeos de puntos</strong> → <strong>Más</strong> (…) → <strong>Eliminar vídeo</strong> y confirma. También se eliminan la jugada destacada y el fragmento en HD asociados, si los hay. Las grabaciones de origen guardadas por separado pueden conservarse.</p>
+<p>Para el último partido local con dos dispositivos, busca en el menú (…) de <strong>Biblioteca</strong> la opción de eliminar todas las grabaciones de ese partido. Si está disponible, también elimina los archivos de origen. Repite el proceso en cada dispositivo. Las copias guardadas en Fotos y las que hayas enviado a otras personas se conservan.</p>
+</div></details>
+<details><summary>¿Cómo elimino grabaciones de pista o retiro un permiso?</summary><div class="answer">
+<p>Termina el partido y espera a que acaben las exportaciones en curso. Abre <strong>Biblioteca</strong> → <strong>Mis vídeos de puntos</strong>. En <strong>Grabaciones de pista en este dispositivo</strong>, pulsa la papelera del partido correspondiente y confirma con <strong>Eliminar grabaciones</strong>. Se eliminan los vídeos de puntos y las grabaciones de origen de ese partido en tu dispositivo. El marcador se conserva.</p>
+<p>La app puede enviar vídeos de puntos al servidor de la pista si el servicio está activo y cuenta con los permisos necesarios. Para retirar los permisos, entra en tu sesión personal de la pista desde el navegador. Las copias que ya estén en el servidor se conservan aunque retires el permiso o borres los vídeos de tu dispositivo.</p>
+<p>Para solicitar que se borren los datos de la pista, indica al responsable de la instalación o a nuestro equipo de soporte en qué pista y a qué hora jugaste.</p>
+</div></details>
+<details><summary>¿Cómo borro mi historial de partidos?</summary><div class="answer">
+<p>Si tienes un perfil vinculado, ve a <strong>Biblioteca</strong> → <strong>Mis partidos</strong> → <strong>Acceso y privacidad</strong> y pulsa <strong>Borrar mi historial de la app</strong>. Así desvinculas los resultados de tu perfil. Los vídeos locales, tu cuenta del club y el historial de la pista se gestionan por separado.</p>
+</div></details>
+</div></section>
+<section id="es-contact" class="contact"><h2>Contacto</h2><p>Indícanos el modelo de tu dispositivo, la versión del sistema y en qué paso necesitas ayuda. No nos envíes códigos de partida ni vídeos privados.</p>
+<a href="mailto:contact@elitereplay.de">contact@elitereplay.de</a></section>
+<footer><a href="#es">Volver arriba</a><a href="datenschutz.html#es">Privacidad</a></footer></article>
+</main></body></html>
