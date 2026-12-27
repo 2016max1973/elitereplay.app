@@ -84,3 +84,18 @@ html:has(#erkelenz:target){scroll-padding-top:0;scroll-behavior:auto}
  #erkelenz .coach-views span{top:calc(9.1667% + 7px);left:7px;padding:4px 8px;font-size:10px}
  #erkelenz .coach-views span+span{top:calc(55.5% + 7px);left:7px}
 }
+
+/* Capture original training footage: no score strip, preserve both full portrait frames. */
+#erkelenz.capture-training-pair{max-width:min(880px,74vh);margin-inline:auto}
+#erkelenz.capture-training-pair .coach-views{aspect-ratio:832/720}
+#erkelenz.capture-training-pair .coach-views::after{top:0;bottom:0;height:auto}
+#erkelenz.capture-training-pair .coach-views span{top:12px;left:12px}
+#erkelenz.capture-training-pair .coach-views span+span{left:calc(50% + 12px)}
+.capture-research-note{margin-top:12px}
+.v-motion-stage .capture-research-video{aspect-ratio:1080/1186;max-height: min(650px,75vh);object-fit:contain}
+@media(max-width:700px){
+ #erkelenz.capture-training-pair{max-width:none}
+ #erkelenz.capture-training-pair .coach-views{aspect-ratio:720/1280}
+ #erkelenz.capture-training-pair .coach-views span{top:7px;left:7px}
+ #erkelenz.capture-training-pair .coach-views span+span{top:calc(50% + 7px);left:7px}
+}
